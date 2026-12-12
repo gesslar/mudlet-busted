@@ -15,20 +15,20 @@
 #   docker run --rm -v "$PWD":/workspace -e SPEC_FILE=src/resources/test/date_spec.lua mudlet-busted
 # =============================================================================
 
-# Mudlet publishes RPMs for Fedora 43 and 44 only — see
+# Mudlet publishes RPMs for Fedora 44 and 45 only — see
 # https://packages.mudlet.net/rpm/fedora/ before bumping this.
-FROM fedora:44
+FROM fedora:45
 
 # ---------------------------------------------------------------------------
-# Adding Yes, Daddy! repo
+# Adding the Gesslar Extended Universe (GEU) repo
 #
 # The repo definition and signing key are committed to this repo so the build
 # is reproducible and doesn't depend on piping a remote script into bash.
 # ---------------------------------------------------------------------------
 
-COPY yes-daddy.key /etc/pki/rpm-gpg/RPM-GPG-KEY-yes-daddy
-COPY yes-daddy.repo /etc/yum.repos.d/yes-daddy.repo
-RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-yes-daddy
+COPY gesslar.key /etc/pki/rpm-gpg/RPM-GPG-KEY-gesslar
+COPY gesslar.repo /etc/yum.repos.d/gesslar.repo
+RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-gesslar
 
 # ---------------------------------------------------------------------------
 # Adding Mudlet's official RPM repository

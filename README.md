@@ -90,7 +90,7 @@ docker pushrm gesslardev/mudlet-busted -f OVERVIEW.md
   absolute URLs for any images or badges.
 - The `docker-pushrm` version is pinned in `build-and-push` (`ver="v1.9.0"`);
   bump it there if you want a newer release.
-- Mudlet publishes RPMs for **Fedora 43 and 44 only**
+- Mudlet publishes RPMs for **Fedora 44 and 45 only**
   ([index](https://packages.mudlet.net/rpm/fedora/)). The `FROM` line in the
   `Dockerfile` has to stay on a release they build for.
 
